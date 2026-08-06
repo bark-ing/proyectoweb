@@ -1,59 +1,115 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Vexia Deluxe
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Tienda virtual de ropa y moda construida con **Laravel 12**, **Bootstrap 5** y **SQLite**. Proyecto académico que cubre un flujo de comercio electrónico completo: catálogo, carrito, checkout simulado, pedidos, reportes en PDF y pruebas automatizadas.
 
-## About Laravel
+## Características
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Autenticación manual**: registro, inicio de sesión (con límite de intentos `throttle:5,1`), cierre de sesión y actualización de perfil/contraseña.
+- **Roles**: usuarios normales y administradores (`is_admin`), con middleware `admin`.
+- **Catálogo**: listado paginado (9 productos por página), búsqueda por nombre, filtros por categoría y rango de precios.
+- **Productos vistos recientemente**: cookie `ultimos_productos_vistos` (máximo 5, ~30 días) que muestra los últimos productos visitados.
+- **Carrito**: agregar, actualizar, eliminar y vaciar; limitado al stock disponible.
+- **Checkout simulado**: tarjeta de crédito (validación de algoritmo de Luhn, expiración y CVV) o PayPal, sin procesar pagos reales.
+- **Pedidos**: número de seguimiento `VX-...`, historial y detalle por usuario.
+- **Reportes PDF**: ventas por mes y por cliente (DomPDF), solo accesibles por administradores.
+- **Impuestos y envío**: 15 % de impuesto, $5.00 de envío plano, envío gratis desde $100.00.
+- **Pruebas**: 38 tests (PHPUnit) con 108 aserciones.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Tecnologías
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Componente | Tecnología |
+|------------|------------|
+| Framework | Laravel 12 (PHP 8.2) |
+| Base de datos | SQLite |
+| Frontend | Bootstrap 5.3 + Bootstrap Icons (Vite) |
+| PDF | barryvdh/laravel-dompdf |
+| Tests | PHPUnit 11 |
 
-## Learning Laravel
+## Requisitos
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+- PHP ≥ 8.2 (probado con PHP 8.2.12 en XAMPP)
+- Composer ≥ 2.x
+- Node.js ≥ 18 (para compilar assets con Vite)
+- Extensiones PHP: `pdo_sqlite`, `openssl`, `mbstring`, `fileinfo`
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Instalación
 
-## Laravel Sponsors
+```bash
+# 1. Clonar o copiar el proyecto
+git clone <URL_DEL_REPOSITORIO> proyectoWeb
+cd proyectoWeb
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+# 2. Instalar dependencias
+composer install
+npm install
 
-### Premium Partners
+# 3. Configurar el entorno
+cp .env.example .env
+php artisan key:generate
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+# 4. Crear la base de datos
+# En Windows/PowerShell: New-Item database/database.sqlite
+# En Linux/macOS: touch database/database.sqlite
 
-## Contributing
+# 5. Migrar y poblar la base de datos (categorías, productos, usuarios de prueba)
+php artisan migrate:fresh --seed
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+# 6. Compilar assets (Bootstrap) y arrancar el servidor
+npm run build
+php artisan serve
+```
 
-## Code of Conduct
+La aplicación estará disponible en `http://localhost:8000`.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+> Nota: `SESSION_DRIVER=database`, `CACHE_STORE=database` y `QUEUE_CONNECTION=database` están configurados en `.env.example`, por lo que también se crean las tablas `sessions`, `cache` y `jobs` en la migración inicial.
 
-## Security Vulnerabilities
+## Usuarios de prueba
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+| Rol | Correo | Contraseña |
+|-----|--------|------------|
+| Administrador | `admin@vexia.com` | `password` |
+| Cliente | `cliente@vexia.com` | `password` |
 
-## License
+El seeder `CatalogSeeder` crea **5 categorías** y **24 productos** (Ropa Mujer, Ropa Hombre, Niños, Calzado y Accesorios) con sus imágenes SVG locales en `public/images/products/`.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Ejecutar las pruebas
+
+```bash
+php artisan test
+```
+
+Cubre: autenticación, catálogo y cookies de vistos recientemente, carrito y stock, checkout y número de seguimiento, permisos de reportes y lógica pura del carrito (`CartService`).
+
+## Estructura
+
+```
+app/
+  Http/Controllers/   Auth, Home, Product, Category, Cart, Checkout, Order, Profile, Admin\Report
+  Http/Middleware/    Admin.php
+  Models/             User, Category, Product, Order, OrderItem
+  Services/           CartService, PaymentService
+database/
+  migrations/         7 migraciones
+  seeders/            DatabaseSeeder, CatalogSeeder
+resources/views/      vistas Blade + layout Bootstrap
+tests/                Feature y Unit
+```
+
+## Documentación
+
+- [Diagrama de caso de uso del proceso de compra](docs/DIAGRAMA_CASO_USO_PROCESS_COMPRA.md)
+- [Manual de usuario](docs/MANUAL_USUARIO.md)
+- [Despliegue, SSL y hosting](docs/DEPLOYMENT.md)
+
+## Seguridad
+
+- Contraseñas con `bcrypt`.
+- Validación de formularios y token CSRF.
+- Middlewares `auth` y `admin` en las rutas protegidas.
+- Escape automático de Blade (`{{ }}`), consultas con Eloquent (SQL parametrizado).
+- Cookie de productos vistos cifrada (middleware `EncryptCookies`).
+- Límite de intentos de inicio de sesión.
+
+## Licencia
+
+Proyecto académico. No incluye procesamiento de pagos reales.
