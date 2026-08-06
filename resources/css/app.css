@@ -1,0 +1,36 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: #f8f9fa;
+}
+
+.product-img {
+    height: 220px;
+    object-fit: cover;
+}
+
+.navbar-vexia {
+    background-color: #212529;
+}
+
+.brand-logo {
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #fff;
+}
+
+.hero-section {
+    background: linear-gradient(135deg, #343a40 0%, #212529 100%);
+    color: #fff;
+}
+
+.price {
+    font-weight: 600;
+    color: #0d6efd;
+}
+
+.badge-stock {
+    font-size: 0.75rem;
+}
